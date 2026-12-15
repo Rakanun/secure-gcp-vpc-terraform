@@ -2,7 +2,14 @@ resource "google_compute_instance" "private_vm" {
   name         = "private-workload-vm"
   machine_type = var.machine_type
   zone         = var.zone
-  tags         = ["iap-ssh", "private-workload"]
+  tags         = ["private-workload"]
+
+  lifecycle {
+    precondition {
+      condition     = try(regex("^(.+)-[a-z]$", var.zone)[0] == var.region, false)
+      error_message = "Choose a zone in the configured region, for example me-central2-a for me-central2."
+    }
+  }
 
   boot_disk {
     initialize_params {

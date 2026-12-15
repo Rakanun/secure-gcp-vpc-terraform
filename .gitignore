@@ -5,5 +5,10 @@ crash.log
 crash.*.log
 *.tfvars
 !terraform.tfvars.example
-.terraform.lock.hcl
+*.tfvars.json
+*.tfplan
+*.tfplan.json
+*.tfbackend
+*.tflock
+gha-creds-*.json
 .DS_Store
